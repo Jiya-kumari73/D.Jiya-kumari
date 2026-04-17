@@ -35,9 +35,7 @@ How to Run
 Open index.html in a web browser and interact with the slider and measure button.
 
 Live Demo
-
-https://github.com/Jiya-kumari73/D.Jiya-kumari.git
-
+https://github.com/Jiya-kumari73/Quantum-Superposition-Visualizer-
 Future Improvements
 
 • Add beta (β) control  
