@@ -1,0 +1,50 @@
+function updateUI() {
+    const sliderVal = document.getElementById('alphaSlider').value;
+    const alpha = sliderVal / 100;
+    
+    // Born Rule: Probability = Amplitude Squared
+    const prob0 = Math.pow(alpha, 2) * 100;
+    const prob1 = 100 - prob0;
+
+    // Update Text and Bars
+    document.getElementById('alphaVal').innerText = alpha.toFixed(2);
+    document.getElementById('bar0').style.height = prob0 + "%";
+    document.getElementById('bar1').style.height = prob1 + "%";
+
+    resetVisuals();
+}
+
+function measure() {
+    const alpha = document.getElementById('alphaSlider').value / 100;
+    const prob0 = Math.pow(alpha, 2);
+    const randomNum = Math.random();
+
+    const card0 = document.getElementById('state0');
+    const card1 = document.getElementById('state1');
+    const status = document.getElementById('status');
+
+    resetVisuals();
+
+    // The Collapse Logic
+    if (randomNum < prob0) {
+        card1.style.opacity = "0.1";
+        card0.style.boxShadow = "0 0 25px #FFB74D";
+        status.innerText = "Outcome: |0⟩";
+    } else {
+        card0.style.opacity = "0.1";
+        card1.style.boxShadow = "0 0 25px #FFB74D";
+        status.innerText = "Outcome: |1⟩";
+    }
+}
+
+function resetVisuals() {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.style.opacity = "1";
+        card.style.boxShadow = "none";
+    });
+    document.getElementById('status').innerText = "";
+}
+
+// Set initial state on load
+updateUI();

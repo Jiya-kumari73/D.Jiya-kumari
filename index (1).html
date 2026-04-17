@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Superposition Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Superposition Visualizer</h1>
+
+    <div class="controls">
+        <label>Alpha (α) Amplitude: <span id="alphaVal">0.71</span></label><br>
+        <input type="range" id="alphaSlider" min="0" max="100" value="71" oninput="updateUI()">
+    </div>
+
+    <div class="container">
+        <div id="state0" class="card">
+            <div id="bar0" class="prob-bar"></div>
+            <span class="label">|0⟩</span>
+        </div>
+
+        <div id="state1" class="card">
+            <div id="bar1" class="prob-bar"></div>
+            <span class="label">|1⟩</span>
+        </div>
+    </div>
+
+    <button onclick="measure()">Measure</button>
+    <div id="status" class="result-text"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
